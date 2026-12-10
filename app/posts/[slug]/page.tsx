@@ -80,13 +80,33 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const readingMinutes = parseInt(post.readingTime, 10) || 0;
   const showToc = readingMinutes > 4 && headings.length >= 2;
 
-  // FAQ pairs: an h2 phrased as a question, answered by the paragraph after it.
+  // FAQ pairs, from two sources:
+  // 1. A "Quick answers" / "Frequently asked questions" section, where each
+  //    list item or paragraph is written as "Question? Answer...".
+  // 2. An h2 phrased as a question, answered by the paragraph after it.
   const faqPairs: { question: string; answer: string }[] = [];
-  for (let i = 0; i < post.content.length - 1; i++) {
+  const seenQuestions = new Set<string>();
+  const addFaq = (question: string, answer: string) => {
+    const key = question.trim().toLowerCase();
+    if (!key || seenQuestions.has(key)) return;
+    seenQuestions.add(key);
+    faqPairs.push({ question: question.trim(), answer: stripMarkdownLinks(answer.trim()) });
+  };
+  for (let i = 0; i < post.content.length; i++) {
     const block = post.content[i];
-    const next = post.content[i + 1];
-    if (block.type === "h2" && block.text.endsWith("?") && next.type === "p") {
-      faqPairs.push({ question: block.text, answer: stripMarkdownLinks(next.text) });
+    if (block.type !== "h2") continue;
+    if (block.text === "Quick answers" || block.text === "Frequently asked questions") {
+      for (let j = i + 1; j < post.content.length && post.content[j].type !== "h2"; j++) {
+        const item = post.content[j];
+        const texts = item.type === "list" ? item.items : item.type === "p" ? [item.text] : [];
+        for (const text of texts) {
+          const match = text.match(/^(.+?\?)\s+([\s\S]+)$/);
+          if (match) addFaq(match[1], match[2]);
+        }
+      }
+    } else if (block.text.endsWith("?")) {
+      const next = post.content[i + 1];
+      if (next && next.type === "p") addFaq(block.text, next.text);
     }
   }
 

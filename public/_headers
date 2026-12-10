@@ -1,0 +1,10 @@
+# Cloudflare serves the static export without a charset on HTML pages
+# (content-type: text/html). Declare UTF-8 explicitly for page URLs only:
+# the root and trailing-slash paths are HTML documents; assets such as
+# /_next/static/*.js, images, sitemap.xml and ads.txt do not end in a
+# slash and keep their own content types.
+/
+  Content-Type: text/html; charset=utf-8
+
+/*/
+  Content-Type: text/html; charset=utf-8

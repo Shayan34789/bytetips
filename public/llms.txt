@@ -44,6 +44,12 @@
 - [How to Fix 'Property does not exist on type' in TypeScript](https://bytetips.tech/posts/fix-property-does-not-exist-on-type-typescript/): TypeScript checks the declared type, not runtime shape — typos, vague types, union narrowing, and stale library types, with the fix for each.
 - [HTTP Status Codes Explained](https://bytetips.tech/posts/http-status-codes-explained/): Read the first digit — 2xx success, 3xx redirect, 4xx client error, 5xx server error — plus the codes you'll actually meet, from 201 to 504.
 
+- [Fix "Cannot read properties of undefined (reading 'map')" in React](https://bytetips.tech/posts/fix-cannot-read-properties-of-undefined-map/): Fix the React TypeError cannot read properties of undefined reading map: async data, API shape, missing props, guards, and a debugging checklist.
+- [Fix EADDRINUSE: address already in use on port 3000](https://bytetips.tech/posts/fix-eaddrinuse-port-3000/): EADDRINUSE means something is already listening on port 3000. Find the process on macOS, Linux, or Windows, stop it safely, or switch ports in seconds.
+- [Fix git push rejected: non-fast-forward (the safe way)](https://bytetips.tech/posts/fix-git-push-rejected-non-fast-forward/): Fix the git push rejected non-fast-forward error safely: pull with rebase, resolve conflicts, and know when force-with-lease is actually justified.
+- [Interface vs Type in TypeScript: Which Should You Use?](https://bytetips.tech/posts/interface-vs-type-typescript/): Interface or type in TypeScript? A practical rule for object shapes, unions, declaration merging, extends, intersections, and public APIs in practice.
+- [How to Center a Div in CSS: 3 Modern Ways That Always Work](https://bytetips.tech/posts/how-to-center-a-div-css/): Center a div in CSS with Grid, Flexbox, or margin auto. Copy-ready examples for full-page, modal, and text centering, plus fixes for common failures.
+
 ## Tools
 
 - [Byte-Kit](https://byte-kit.dev): 24 free developer tools that run entirely in your browser — JSON formatter, JWT decoder, Base64/URL encoder, regex tester, color converter, image compressor, HEIC converter, EXIF remover, and more. No uploads, no accounts.

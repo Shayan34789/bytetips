@@ -16,6 +16,7 @@ export type Post = {
 };
 
 export const CATEGORIES = [
+  "AI",
   "JavaScript",
   "JSON & Data",
   "JWT & Security",
@@ -192,7 +193,7 @@ export const posts: Post[] = [
     date: "2026-10-14",
     readingTime: "5 min read",
     author: "Shayan",
-    category: "JavaScript",
+    category: "AI",
     content: [
       {
         type: "p",
@@ -2495,7 +2496,7 @@ mogrify -format jpg -quality 85 *.png
   date: "2026-10-17",
   readingTime: "5 min read",
   author: "Shayan",
-    category: "JavaScript",
+    category: "AI",
   content: [
     {
       type: "p",

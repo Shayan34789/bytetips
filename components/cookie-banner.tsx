@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const CONSENT_KEY = "bytetips-cookie-consent";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Intentional: read localStorage after mount to avoid a hydration mismatch.
@@ -17,6 +18,31 @@ export function CookieBanner() {
       setVisible(false);
     }
   }, []);
+
+  // While the fixed banner is showing, reserve its height at the bottom of
+  // the page so it never covers the footer, and expose the height as a CSS
+  // variable so floating elements (the tool CTA pill) can sit above it.
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!visible || !el) return;
+
+    const apply = () => {
+      const height = el.offsetHeight;
+      document.documentElement.style.setProperty("--cookie-banner-height", `${height}px`);
+      document.body.style.paddingBottom = `${height}px`;
+    };
+    apply();
+
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    window.addEventListener("resize", apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", apply);
+      document.documentElement.style.removeProperty("--cookie-banner-height");
+      document.body.style.paddingBottom = "";
+    };
+  }, [visible]);
 
   if (!visible) return null;
 
@@ -31,6 +57,7 @@ export function CookieBanner() {
 
   return (
     <div
+      ref={bannerRef}
       role="region"
       aria-label="Cookie consent"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white/95 shadow-[0_-4px_24px_rgba(15,23,42,0.08)] backdrop-blur"

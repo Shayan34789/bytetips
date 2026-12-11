@@ -30,7 +30,17 @@ export function PostFilters({ posts }: { posts: PostSummary[] }) {
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
 
-  const [featured, ...rest] = posts;
+  // Newest first; posts.ts is ordered oldest-first, so later array
+  // position breaks same-date ties (most recently added wins).
+  const sorted = useMemo(
+    () =>
+      posts
+        .map((post, index) => ({ post, index }))
+        .sort((a, b) => b.post.date.localeCompare(a.post.date) || b.index - a.index)
+        .map(({ post }) => post),
+    [posts],
+  );
+  const [featured, ...rest] = sorted;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

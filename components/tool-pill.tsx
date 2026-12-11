@@ -7,7 +7,13 @@ export function ToolPill({ label, url }: { label: string; url: string }) {
   if (dismissed) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] hidden items-center gap-2 rounded-full border border-line bg-white py-2 pl-4 pr-2 shadow-lg md:flex">
+    <div
+      // Sit above the cookie banner while it is visible (its height is
+      // published as --cookie-banner-height) so long labels never cover
+      // the banner's "Got it" button.
+      style={{ bottom: "calc(1.25rem + var(--cookie-banner-height, 0px))" }}
+      className="fixed right-5 z-[60] hidden items-center gap-2 rounded-full border border-line bg-white py-2 pl-4 pr-2 shadow-lg transition-[bottom] duration-200 md:flex"
+    >
       <a href={url} className="text-sm font-semibold text-accent hover:text-accent">
         Open {label} →
       </a>

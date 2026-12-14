@@ -244,6 +244,15 @@ export const posts: Post[] = [
         type: "p",
         text: "When a prompt is over budget, cut in this order. First, remove what the model does not need: repeated instructions, verbose greetings, and context the model cannot use. Second, compress structured data: strip JSON to the fields the task needs, and shorten long identifiers in code samples. Third, summarize instead of pasting: a three-sentence summary of a document usually carries the facts a prompt needs at a tenth of the tokens. What you should not cut is the actual instruction — vague prompts produce vague output, and saving fifty tokens is not worth a useless answer. Keep the instruction crisp and cut the filler around it.",
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "How many words is 1,000 tokens? Roughly 750 English words. A token averages about four characters in English, but code, URLs, and non-English text tokenize less efficiently, so treat word math as an estimate, not a guarantee.",
+          "Does the system prompt count toward the limit? Yes. The context window holds everything: system prompt, conversation history, your message, and the reply the model still has to generate. A prompt that fits with no room left for output still fails in practice.",
+          "Why does the same text count differently on different models? Each model family uses its own tokenizer with its own vocabulary. Count with the tokenizer for the model you will actually call, especially when you are close to a limit or estimating cost.",
+        ],
+      },
       { type: "h2", text: "Try it" },
       {
         type: "p",
@@ -313,6 +322,15 @@ export const posts: Post[] = [
         type: "p",
         text: "Two mistakes undo good compression. The first is re-compressing JPGs: every save discards more detail, so editing a JPG, saving it, and re-saving it again visibly degrades it. Keep a lossless master copy and export fresh JPGs from it. The second is compressing the wrong format for the job: a PNG screenshot saved as JPG gets fuzzy text, and a photo saved as PNG is enormous for no benefit. Match format to content, compress once, and keep the original.",
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Can I compress an image with zero quality loss? Only with lossless compression, which removes redundant data without changing pixels, and the savings are modest. Lossy formats like JPEG discard detail permanently, though at quality 80-85 the loss is usually invisible.",
+          "Should I resize before compressing? Yes. Shrinking an image to the size it will actually display at removes far more bytes than any quality slider, and it avoids the artifacts that aggressive compression creates.",
+          "Which format should I use for photos on a website? WebP or AVIF where supported, with JPEG as the fallback. PNG is for graphics with transparency or sharp edges, not photographs, where it produces much larger files.",
+        ],
+      },
       { type: "h2", text: "Try it" },
       {
         type: "p",
@@ -381,6 +399,15 @@ export const posts: Post[] = [
           "HTTP Basic Authentication, which sends username:password as Base64.",
           "Email attachments (MIME), the oldest everyday use of Base64.",
           "Storing binary blobs in config files or databases that expect text.",
+        ],
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Is Base64 encryption? No. Base64 is an encoding anyone can reverse without a key. Never use it to protect passwords, tokens, or private data; use real encryption or hashing for that.",
+          "Why does Base64 make data bigger? It represents every 3 bytes as 4 characters, so the output is about 33 percent larger than the input. That overhead is the price of carrying binary data through text-only channels.",
+          "What do the equals signs at the end mean? They are padding. When the input length is not a multiple of three bytes, equals signs fill the final group so decoders know exactly how many bytes to restore.",
         ],
       },
       { type: "h2", text: "Try it" },
@@ -458,6 +485,15 @@ export const posts: Post[] = [
         type: "p",
         text: "The most common real-world conversion happens at the boundary between a backend and a frontend. A Python API returns snake_case keys like user_account_id, and the React frontend wants userAccountId. The clean fix is to convert once, at the boundary, in a single helper that walks the response object and converts every key — not scattered through every component. Keep the backend's convention in the database and the API, and the frontend's convention in the UI code, with exactly one conversion layer between them. That way, when a new field appears, it converts automatically, and nobody has to remember which side of the boundary they are on.",
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Which case should I use for JavaScript variables? camelCase for variables and functions, PascalCase for classes and components, and UPPER_SNAKE_CASE for constants. Match the convention of the codebase you are in when it differs.",
+          "Why do URLs use kebab-case? Hyphens are readable, safe in URLs without encoding, and search engines treat them as word separators. Underscores in URLs are treated as joining words instead.",
+          "What breaks naive case converters? Acronyms and numbers. A simple converter turns parseHTTPResponse into parse-h-t-t-p-response and version2Id into version2-id, so check how yours handles consecutive capitals before trusting it on real code.",
+        ],
+      },
       { type: "h2", text: "Try it" },
       {
         type: "p",
@@ -531,6 +567,15 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Three traps catch nearly everyone. First, greedy quantifiers: .* matches as much as possible, so /<.*>/ on '<b>hi</b>' matches the whole string, not just '<b>'. Add ? to make it lazy: /<.*?>/ stops at the first closing bracket. Second, forgetting to escape: a dot in a domain pattern must be \\., or 'example.com' matches 'exampleXcom'. Third, catastrophic backtracking: nested quantifiers like (a+)+ on long non-matching input can hang your program. If a regex feels slow, it is usually nested quantifiers, and the fix is to simplify the pattern or cap the input length.",
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "When should I not use regex? For parsing nested structures like HTML or JSON, and for simple jobs that includes, startsWith, or split already do clearly. Regex earns its place on pattern matching, not on structure.",
+          "What does the g flag actually change? It makes the search continue after the first match instead of stopping. With exec it also makes the regex stateful through lastIndex, which is a classic source of alternating true and false results on the same string.",
+          "How do I match a literal dot or dollar sign? Escape it with a backslash. In a regex, . means any character and $ means end of line, so a literal dot is written as backslash-dot.",
+        ],
       },
       { type: "h2", text: "Try it" },
       {
@@ -613,6 +658,15 @@ export const posts: Post[] = [
         type: "p",
         text: "If you diff JSON files in version control, sorted keys make the diff readable. Pass a replacer array of sorted keys, or sort the object yourself before stringifying. In real projects, most JSON formatting happens in two places: your editor, where a formatter extension keeps config files tidy, and your debugging workflow, where you format API responses to actually read them. Both use exactly the techniques above. For a quick one-off check, you do not need any of this code at all.",
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "How do I pretty-print JSON in one line? Use JSON.stringify with a spacing argument: JSON.stringify(data, null, 2) gives two-space indentation. The second argument is a replacer, so pass null when you do not need one.",
+          "Why does JSON.parse fail on trailing commas? JSON is stricter than JavaScript object literals. Trailing commas, single quotes, unquoted keys, and comments are all invalid JSON even though JavaScript allows them.",
+          "Does formatting change the data? No. Whitespace between tokens is ignored by parsers, so pretty-printed and minified JSON represent exactly the same value. Only the byte size and readability change.",
+        ],
+      },
       { type: "h2", text: "Try it" },
       {
         type: "p",
@@ -675,6 +729,15 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Two more habits that prevent real incidents: never put secrets, passwords, or API keys in a payload — it is readable by anyone who holds the token. And check exp before trusting a token: if Date.now() / 1000 is past the exp value, the token is expired and should be rejected, even if its signature is valid. On the storage side, prefer httpOnly cookies over localStorage for tokens in browsers: any JavaScript on the page, including a compromised third-party script, can read localStorage, while httpOnly cookies are invisible to JavaScript entirely.",
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Can anyone read my JWT payload? Yes. The payload is Base64URL-encoded, not encrypted, so anyone holding the token can decode and read it. Never put passwords or secrets in a JWT payload.",
+          "What is the difference between decoding and verifying a JWT? Decoding just reads the header and payload. Verifying checks the signature against the issuer key and confirms claims like expiry, which is the only step that proves the token is genuine.",
+          "Where should I store a JWT in a web app? In an httpOnly cookie set by the server is the safer default, because JavaScript cannot read it, which limits damage from cross-site scripting. localStorage is readable by any script on the page.",
+        ],
       },
       { type: "h2", text: "Try it" },
       {
@@ -798,6 +861,15 @@ export const posts: Post[] = [
         type: "p",
         text: "REM is not a religion. Borders, hairline dividers, and box shadows usually belong in px: a 1px border should stay 1px even when the user scales their text, or it starts looking chunky. Media query breakpoints are also typically written in px or em, since rem in media queries behaves inconsistently across browsers. The practical rule: use rem for anything that scales with text — font sizes, padding, margins, gaps — and px for fixed details.",
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "How do I convert px to rem? Divide by the root font size, which is 16px by default in browsers. So 24px is 1.5rem, and 14px is 0.875rem. If your CSS changes the root size, divide by that value instead.",
+          "Should borders and shadows also use rem? Usually not. Hairline borders, fixed icon sizes, and shadow offsets are visual details that should stay constant, so px is fine there. Use rem for text, spacing, and layout that should scale with user settings.",
+          "Does using rem break pixel-perfect designs? It makes sizes follow the user font-size setting, which is the point for accessibility. At the default setting the rendered sizes match your px values exactly.",
+        ],
+      },
       { type: "h2", text: "Try it" },
       {
         type: "p",
@@ -856,6 +928,15 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "EXIF stripping is not invisibility. It removes the hidden metadata, not anything visible in the image: street signs, house numbers, license plates, faces, and reflections are all still there. If a photo shows your address on a package, no metadata tool fixes that. Check the visible content too. Also note that screenshots usually contain no EXIF at all, since they are generated by the OS rather than a camera — but they can still show sensitive content on screen.",
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Does removing EXIF data reduce photo quality? Stripping metadata does not touch the pixels. Tools that re-save the image may recompress it, so prefer a strip-only option when quality matters.",
+          "Do social media sites remove EXIF for me? Most large platforms strip location data from uploaded photos, but not all do, and messaging apps vary. Removing it yourself before sharing is the only way to be sure.",
+          "What else can reveal where a photo was taken? The image itself. Landmarks, signs, reflections, and shadows can identify a place even with metadata gone, so check the content as well as the data.",
+        ],
       },
       { type: "h2", text: "Try it" },
       {
@@ -1079,6 +1160,15 @@ export const posts: Post[] = [
         type: "code",
         lang: "javascript",
         code: `// Strip the usual suspects, keep normal text\nconst clean = (s) => s.replace(/[\\u200B-\\u200D\\u2060\\uFEFF\\u00AD]/g, "");\nclean("pass\\u200Bword"); // "password"\n\n// Bidirectional controls: warn loudly instead of silently stripping\nconst hasBidi = /[\\u202A-\\u202E\\u2066-\\u2069]/.test(s);\nif (hasBidi) throw new Error("Refusing input with bidi control characters");`,
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Why does my code fail after copying from a chat or document? Rich-text sources insert characters like zero-width spaces, smart quotes, and non-breaking spaces that look identical to normal characters but are different bytes, so parsers and string comparisons reject them.",
+          "How do I find invisible characters quickly? Turn on whitespace rendering in your editor, or search for the common culprits: zero-width space U+200B, zero-width non-joiner U+200C, byte order mark U+FEFF, and non-breaking space U+00A0.",
+          "Why do two identical-looking strings compare as not equal? Because they are not identical at the byte level. One carries an invisible character the other does not, and equality checks compare exact code points, not appearance.",
+        ],
       },
       { type: "h2", text: "Try it" },
       {
@@ -2550,6 +2640,15 @@ mogrify -format jpg -quality 85 *.png
         "Prompting in a vacuum: paste the actual material — the paragraph, the data, the example you like. The model works with what you give it.",
       ],
     },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "How long should a good prompt be? As long as the task needs and no longer. A clear role, the task, the input, constraints, and the output format usually fit in a short paragraph; extra filler dilutes the instructions that matter.",
+          "Does giving examples really help? Yes. One or two examples of the output you want, called few-shot prompting, often improves format and tone more reliably than describing them in words.",
+          "Why does the AI ignore part of my prompt? Long prompts bury key constraints, and conflicting instructions force the model to choose. Put the most important rules first and last, state them plainly, and remove anything that contradicts them.",
+        ],
+      },
     { type: "h2", text: "Try it" },
     {
       type: "p",
@@ -3352,6 +3451,15 @@ decodeHtml("&lt;strong&gt;hi&lt;/strong&gt;"); // "<strong>hi</strong>"`,
           "Do not set Access-Control-Allow-Origin: * on an API that accepts credentials or serves private data — the wildcard is only safe for genuinely public, unauthenticated resources.",
         ],
       },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Can I fix CORS from the frontend alone? No. CORS headers must come from the server that serves the API. Frontend code cannot grant itself permission, and browser extensions that disable CORS only hide the problem on your machine.",
+          "Is Access-Control-Allow-Origin star safe? It is fine for public, read-only data with no credentials. It cannot be combined with credentialed requests, and it should never be used on APIs that return private user data.",
+          "Why does my request work in Postman but fail in the browser? Postman and curl are not browsers, so the same-origin policy does not apply to them. CORS is enforced by the browser to protect users, which is why only browser calls hit it.",
+        ],
+      },
       { type: "h2", text: "Why does curl work when the browser fails?" },
       {
         type: "p",
@@ -3395,6 +3503,15 @@ decodeHtml("&lt;strong&gt;hi&lt;/strong&gt;"); // "<strong>hi</strong>"`,
           "A proxy, VPN, or antivirus web filter intercepting localhost traffic can break the handshake. Try with the proxy/VPN off and the filter paused to isolate it.",
           "The wrong process on the port: another service listening on the same port answers the handshake with garbage. Check what is actually listening (lsof -i :3000 or netstat) and kill the squatter.",
           "System clock far off: certificates have validity windows, and a clock set months wrong makes every certificate look expired or not-yet-valid. Fix the clock and retry.",
+        ],
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Why does localhost work over HTTP but fail over HTTPS? Your dev server is almost certainly speaking plain HTTP. Pointing an https URL at it makes the browser attempt a TLS handshake the server cannot answer, which produces this error.",
+          "How do I clear a cached HSTS entry for localhost? In Chrome, open chrome://net-internals/#hsts, query the domain, then delete it. This matters when a previous HTTPS setup taught the browser to force HTTPS on that host.",
+          "Do I need HTTPS for local development? Only when testing features that require a secure context beyond localhost, such as some payment, camera, or service worker flows on a LAN address. Plain localhost already counts as secure for most APIs.",
         ],
       },
       { type: "h2", text: "What not to do" },
@@ -3442,6 +3559,15 @@ decodeHtml("&lt;strong&gt;hi&lt;/strong&gt;"); // "<strong>hi</strong>"`,
       {
         type: "p",
         text: "(value as any).property compiles and then fails at runtime in exactly the way the error was warning you about — with no stack clue, because you told the compiler to stop checking. If you must assert, assert to the narrowest correct type, and add a runtime check alongside it. A type error is the compiler doing its job; the goal is a type that matches reality, not silence.",
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "Why does TypeScript say a property does not exist when it clearly does at runtime? Because TypeScript checks the declared type, not the runtime value. If the type does not include the property, access is an error even when the object actually has it.",
+          "Should I just cast to any to make the error go away? Avoid it. Casting to any disables checking for the whole value and hides real bugs. Fix the type, narrow the union, or use a type guard so the compiler knows the shape.",
+          "How do I add a property to a library type? Use declaration merging: declare the interface again in a .d.ts file with the extra property, and TypeScript combines the two declarations.",
+        ],
       },
       { type: "h2", text: "Try it" },
       {
@@ -3503,6 +3629,15 @@ decodeHtml("&lt;strong&gt;hi&lt;/strong&gt;"); // "<strong>hi</strong>"`,
           "502 Bad Gateway — a proxy or gateway got an invalid response from the upstream server. Common when the backend is down or restarting behind a load balancer.",
           "503 Service Unavailable — the server is temporarily unable to handle the request (overloaded or in maintenance). Unlike 500, retrying later is reasonable.",
           "504 Gateway Timeout — the proxy waited for the upstream and gave up. Slow backends and tight proxy timeouts produce this one.",
+        ],
+      },
+      { type: "h2", text: "Quick answers" },
+      {
+        type: "list",
+        items: [
+          "What is the difference between 401 and 403? 401 means not authenticated: the server does not know who you are, so logging in may fix it. 403 means authenticated but not allowed: the server knows who you are and still refuses.",
+          "Should a deleted resource return 404 or 410? 404 is the general not-found response. 410 Gone specifically says the resource existed and was permanently removed, which tells search engines to drop it faster.",
+          "Is a 500 error my fault or the server fault? A 5xx code means the server failed while handling a request it accepted. Retrying later may work, but if it persists the fix belongs to whoever runs the server, not the client.",
         ],
       },
       { type: "h2", text: "How to read one in practice" },
